@@ -31,6 +31,7 @@
 <main id="main">
 
 <section class="hero glow" id="top">
+  <video class="hero-vid" muted loop playsinline preload="none" data-src="assets/hero-loop.mp4" aria-hidden="true"></video>
   <div class="wrap">
     <h1 class="r">
       <span class="h1-static">Marketing, partnerships and project management for government contracts.</span>
@@ -56,7 +57,7 @@
   <div class="wrap"><p data-split data-steps=".w">Your trusted partner for state, local and federal government contracts.</p></div>
 </section>
 
-<section class="sec" id="services">
+<section data-l="M" class="sec" id="services">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="r">What we <em>deliver.</em></h2>
@@ -93,7 +94,7 @@
   </div>
 </section>
 
-<section class="serve" id="serve">
+<section data-l="I" class="serve" id="serve">
   <div class="serve-img r" role="img" aria-label="A project team meeting around a table"><div></div></div>
   <div class="serve-body">
     <h2 class="r">Built for the <em>public sector.</em></h2>
@@ -106,7 +107,7 @@
   </div>
 </section>
 
-<section class="proof" id="proof">
+<section data-l="L" class="proof" id="proof">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="r">Trusted across the <em>public sector.</em></h2>
@@ -141,7 +142,7 @@
   </div>
 </section>
 
-<section class="sec" id="approach">
+<section data-l="L" class="sec" id="approach">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="r">What working with Mills <em>looks like.</em></h2>
@@ -177,7 +178,7 @@
   </div>
 </section>
 
-<section class="about" id="about">
+<section data-l="S" class="about" id="about">
   <div class="wrap about-grid">
     <figure class="r"><img src="assets/lauren.jpg" alt="Lauren Mills, Founder and CEO" loading="lazy"></figure>
     <div>
@@ -204,7 +205,7 @@
       <label>Agency or organization<input name="org" autocomplete="organization"></label>
       <label>Email<input name="email" type="email" required autocomplete="email"></label>
       <label>How can we help?<textarea name="message" rows="4" required></textarea></label>
-      <button class="btn btn-accent">Send message <span aria-hidden="true">→</span></button>
+      <button class="btn btn-light">Send message <span aria-hidden="true">→</span></button>
       <output role="status"></output>
     </form>
   </div>
@@ -259,6 +260,8 @@ function count(el) {
 }
 
 if (motion) {
+  const vid = document.querySelector('.hero-vid');
+  vid.src = vid.dataset.src; vid.play().catch(() => {}); // only with motion allowed; otherwise the still shows
   // Wrap each word so headlines can rise word by word and the statement can fill in.
   document.querySelectorAll('[data-split]').forEach(el => {
     let i = 0;
