@@ -97,7 +97,7 @@
   <div class="serve-img r" role="img" aria-label="A project team meeting around a table"><div></div></div>
   <div class="serve-body">
     <h2 class="r">Built for the <em>public sector.</em></h2>
-    <ol class="serve-list" data-steps="li">
+    <ol class="serve-list r">
       <li><b>Federal agencies</b><span>Programs that need outreach, partners and disciplined delivery.</span></li>
       <li><b>State government</b><span>Departments running statewide initiatives and campaigns.</span></li>
       <li><b>Local government</b><span>Cities, counties and community programs.</span></li>
@@ -150,27 +150,27 @@
     <ol class="story">
       <li class="step">
         <span class="dot" aria-hidden="true">M</span>
-        <div><h3 data-split data-steps=".w">We map your needs and goals.</h3><p>Mapping: an initial assessment of where the program stands and where it needs to go.</p></div>
+        <div><h3 data-split data-steps=".w">We map your needs and goals.</h3><p><b>Mapping:</b> an initial assessment of where the program stands and where it needs to go.</p></div>
         <figure class="viz r" aria-hidden="true"><div class="viz-h">Needs assessment<span>Step 1</span></div><div class="row tk"><span>Program goals</span><b class="tick">✓</b></div><div class="row tk"><span>Audiences</span><b class="tick">✓</b></div><div class="row tk"><span>Stakeholders</span><b class="tick">✓</b></div><div class="row tk"><span>Constraints and risks</span><b class="tick">✓</b></div></figure>
       </li>
       <li class="step">
         <span class="dot" aria-hidden="true">I</span>
-        <div><h3 data-split data-steps=".w">We tailor the plan to you.</h3><p>Individualization: strategy and scope built around your specific requirements.</p></div>
+        <div><h3 data-split data-steps=".w">We tailor the plan to you.</h3><p><b>Individualization:</b> strategy and scope built around your specific requirements.</p></div>
         <figure class="viz r" aria-hidden="true"><div class="viz-h">Project plan<span>Step 2</span></div><div class="row"><span>Discovery</span><i class="bar " style="--x:0%;--w:28%"></i></div><div class="row"><span>Strategy</span><i class="bar c" style="--x:18%;--w:34%"></i></div><div class="row"><span>Delivery</span><i class="bar " style="--x:40%;--w:46%"></i></div><div class="row"><span>Reporting</span><i class="bar c" style="--x:70%;--w:30%"></i></div></figure>
       </li>
       <li class="step">
         <span class="dot" aria-hidden="true">L</span>
-        <div><h3 data-split data-steps=".w">We lead the work.</h3><p>Leadership: guidance through challenges, with clear status at every stage.</p></div>
+        <div><h3 data-split data-steps=".w">We lead the work.</h3><p><b>Leadership:</b> guidance through challenges, with clear status at every stage.</p></div>
         <figure class="viz r" aria-hidden="true"><div class="viz-h">Status report<span>Step 3</span></div><div class="row tk"><span>Communications</span><b class="pill">On track</b></div><div class="row tk"><span>Partnerships</span><b class="pill">On track</b></div><div class="row tk"><span>Milestones</span><b class="pill">On track</b></div><div class="meter"><i class="bar c" style="--x:0%;--w:68%"></i></div></figure>
       </li>
       <li class="step">
         <span class="dot" aria-hidden="true">L</span>
-        <div><h3 data-split data-steps=".w">We keep your team supported.</h3><p>Learning: ongoing resources and training so progress continues after handoff.</p></div>
+        <div><h3 data-split data-steps=".w">We keep your team supported.</h3><p><b>Learning:</b> ongoing resources and training so progress continues after handoff.</p></div>
         <figure class="viz r" aria-hidden="true"><div class="viz-h">Team resources<span>Step 4</span></div><div class="row tk"><span>Outreach toolkit</span><b class="doc">Guide</b></div><div class="row tk"><span>Stakeholder playbook</span><b class="doc">Guide</b></div><div class="row tk"><span>Team training session</span><b class="doc">Workshop</b></div></figure>
       </li>
       <li class="step">
         <span class="dot" aria-hidden="true">S</span>
-        <div><h3 data-split data-steps=".w">We deliver the outcome.</h3><p>Solutions: obstacles cleared, results measured and reported.</p></div>
+        <div><h3 data-split data-steps=".w">We deliver the outcome.</h3><p><b>Solutions:</b> obstacles cleared, results measured and reported.</p></div>
         <figure class="viz r" aria-hidden="true"><div class="viz-h">Outcome report<span>Step 5</span></div><svg viewBox="0 0 300 110" preserveAspectRatio="none"><path pathLength="1" d="M4 96 L60 80 L110 84 L165 52 L215 44 L296 12"/></svg></figure>
       </li>
     </ol>
@@ -233,6 +233,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   e.target.classList.add('in');
   e.target.querySelectorAll('[data-count]').forEach(count);
+  if (e.target === svcs) setTimeout(openFirst, 1000);
   io.unobserve(e.target);
 }), { threshold: .15 });
 document.querySelectorAll('.r').forEach(el => io.observe(el));
@@ -240,7 +241,10 @@ document.querySelectorAll('.r').forEach(el => io.observe(el));
 // Service panels: the one you point at, focus or tap opens; the hero's three bars open the matching one.
 const svcs = document.querySelector('.svcs'), panels = [...svcs.children];
 const openPanel = p => panels.forEach(x => x.classList.toggle('open', x === p));
-svcs.classList.add('live'); openPanel(panels[0]);
+svcs.classList.add('live');
+// With motion the panels land first, then the first one opens (see the observer); without it, open straight away.
+const openFirst = () => { if (!svcs.querySelector('.open')) openPanel(panels[0]); };
+if (!motion) openFirst();
 panels.forEach(p => ['mouseenter', 'focus', 'click'].forEach(ev => p.addEventListener(ev, () => openPanel(p))));
 document.querySelectorAll('.hero-tabs a').forEach((t, i) => t.addEventListener('click', () => openPanel(panels[i])));
 

@@ -109,15 +109,15 @@ html:not(.motion) .h1-live { display: none; }
 .live .svc.open p, .live .svc.open ul { transition-delay: .3s; }
 
 /* Who we serve */
-.serve { display: grid; grid-template-columns: 1fr 1fr; background: var(--navy); color: #fff; }
+.serve { overflow: clip; display: grid; grid-template-columns: 1fr 1fr; background: var(--navy); color: #fff; }
 /* her own photo, toned navy so it reads as one system with the page */
 .serve-img { position: relative; overflow: hidden; min-height: 460px; background: var(--navy); }
-.serve-img::after { content: ""; position: absolute; inset: 0; background: var(--navy-2); transform: scaleX(0); transform-origin: right; }
-.serve-img div { position: absolute; inset: -8% 0; transform: translateY(var(--y, 0)); background: linear-gradient(rgba(14, 24, 54, .35), rgba(14, 24, 54, .35)), url(assets/team.jpg) center / cover; filter: grayscale(1) contrast(1.05); mix-blend-mode: luminosity; }
+.serve-img div { position: absolute; inset: -8% 0; translate: 0 var(--y, 0); background: linear-gradient(rgba(14, 24, 54, .35), rgba(14, 24, 54, .35)), url(assets/team.jpg) center / cover; filter: grayscale(1) contrast(1.05); mix-blend-mode: luminosity; }
 .serve-body { padding: clamp(56px, 8vw, 120px) clamp(24px, 6vw, 96px); }
 .serve h2 em, .proof h2 em, .contact h2 em { color: #e79a70; }
 .serve-list { margin-top: 48px; counter-reset: s; }
-.serve-list li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; padding: 20px 0; border-top: 1px solid var(--line-d); }
+.serve-list li { position: relative; counter-increment: s; display: grid; grid-template-columns: 44px 1fr; padding: 20px 0; }
+.serve-list li::after { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--line-d); transform-origin: left; }
 .serve-list li::before { content: "0" counter(s); grid-row: span 2; font-size: .78rem; letter-spacing: .1em; color: #e79a70; padding-top: 5px; }
 .serve-list b { font-weight: 500; font-size: 1.2rem; }
 .serve-list span { color: rgba(255, 255, 255, .66); font-size: .95rem; }
@@ -152,6 +152,7 @@ html:not(.motion) .h1-live { display: none; }
 .step.on .dot { background: var(--accent); border-color: var(--accent); color: #fff; transform: scale(1.08); }
 .step h3 { font-size: clamp(1.7rem, 3vw, 2.7rem); line-height: 1.1; }
 .step p { margin-top: 12px; max-width: 26em; color: var(--mute); }
+.step p b { color: var(--accent); font-weight: 600; font-size: 1.1em; }
 .viz { padding: 22px 24px 24px; background: #fff; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 30px 60px -34px rgba(16, 22, 43, .45); font-size: .88rem; }
 .viz-h { display: flex; justify-content: space-between; padding-bottom: 12px; margin-bottom: 10px; border-bottom: 1px solid var(--line); font-weight: 600; }
 .viz-h span { font-weight: 400; color: var(--mute); }
@@ -237,11 +238,22 @@ output { font-size: .9rem; color: #e79a70; min-height: 1.4em; }
 
 :nth-child(1) { --n: 0; } :nth-child(2) { --n: 1; } :nth-child(3) { --n: 2; } :nth-child(4) { --n: 3; }
 
-.motion .serve-img.r { opacity: 1; transform: none; }
-.motion .serve-img::after { transform: scaleX(1); transition: transform 1.3s var(--e); }
-.motion .serve-img.in::after { transform: scaleX(0); }
-.motion .serve-list li { opacity: .3; transition: opacity .5s; }
-.motion .serve-list li.on { opacity: 1; }
+/* What we deliver: the three panels come up one after another; the script then opens the first */
+.motion .svcs.r { opacity: 1; transform: none; }
+.motion .svc { opacity: 0; transform: translateY(80px); transition: flex-grow .8s var(--e), background .5s, opacity .8s var(--e) calc(var(--n) * .15s), transform 1s var(--e) calc(var(--n) * .15s); }
+.motion .svcs.in .svc { opacity: 1; transform: none; }
+
+/* Public sector: photo slides in from the left while zooming out, heading comes from the right, then each
+   audience's rule draws and its text slides in. The observed elements themselves stay put (see the note on .wipe). */
+.motion .serve-img.r, .motion .serve-list.r { opacity: 1; transform: none; }
+.motion .serve-img div { transform: translateX(-100%) scale(1.3); transition: transform 1.6s var(--e); }
+.motion .serve-img.in div { transform: none; }
+.motion .serve h2.r { transform: translateX(70px); transition-duration: 1.1s; }
+.motion .serve h2.r.in { transform: none; }
+.motion .serve-list li { opacity: 0; transform: translateX(50px); transition: opacity .7s var(--e) calc(.35s + var(--n) * .16s), transform .8s var(--e) calc(.35s + var(--n) * .16s); }
+.motion .serve-list li::after { transform: scaleX(0); transition: transform .9s var(--e) calc(.15s + var(--n) * .16s); }
+.motion .serve-list.in li { opacity: 1; transform: none; }
+.motion .serve-list.in li::after { transform: none; }
 
 /* a fully clipped element never counts as in view, so the clip sits on the child of the observed one */
 .motion .wipe.r { opacity: 1; transform: none; }
