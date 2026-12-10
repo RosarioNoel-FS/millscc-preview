@@ -57,7 +57,7 @@ h1 em { font: var(--em-style, italic) var(--em-weight, 400) var(--em-size, 1.08e
 .nav nav a:hover { color: #fff; }
 
 /* Hero: hairline columns echo a contract schedule sheet */
-.hero { position: relative; background: var(--navy); color: #fff; padding: clamp(150px, 20vh, 220px) 0 clamp(70px, 10vh, 120px); }
+.hero { position: relative; background: var(--navy); color: #fff; padding: clamp(150px, 20vh, 220px) 0 clamp(70px, 10vh, 120px); min-height: 100svh; display: grid; align-items: center; } /* fills the screen so the intro scrim covers exactly the hero */
 .hero h1 em { color: #e79a70; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
 
@@ -82,7 +82,6 @@ html:not(.motion) .h1-live { display: none; }
 .glow::before { left: 50%; top: 50%; width: 170vmax; height: 170vmax; margin: -85vmax 0 0 -85vmax; filter: blur(90px); background: conic-gradient(from 0deg, #0e1836, #1c348f 14%, #0e1836 30%, #14265f 46%, #2647b4 58%, #0e1836 72%, #182c78 88%, #0e1836); }
 /* --shade keeps solid navy behind the copper text: the left side of the hero, the centre of the intro */
 .hero { --shade: linear-gradient(100deg, var(--navy) 48%, transparent 96%); }
-.intro { --shade: radial-gradient(60% 55% at 50% 50%, var(--navy) 45%, transparent 100%); }
 .glow::after { inset: 0; background: var(--shade), linear-gradient(var(--navy) 76px, transparent 45%), radial-gradient(120% 90% at 50% 45%, transparent 25%, rgba(14, 24, 54, .85) 100%), linear-gradient(rgba(14, 24, 54, .3), rgba(14, 24, 54, .3)); }
 .motion .glow::before { animation: turn 36s linear infinite; }
 /* Hero: still frame of the columns shot, standing in until the video loop replaces it */
@@ -233,18 +232,18 @@ output { font-size: .9rem; min-height: 1.4em; }
 .motion h2::before { transform: scaleX(0); transition: transform 1.4s var(--e) .2s; }
 .motion h2.in::before { transform: none; }
 
-/* Intro: the three services flash, the line settles, the panel lifts off the hero (about 3.4s) */
-.motion .intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 50; pointer-events: none; background: var(--navy); animation: lift .9s cubic-bezier(.7, 0, .2, 1) 2.5s forwards; }
+/* Intro: a navy scrim over the real hero, so its columns show dimly; the three services flash, the line settles, the scrim fades (about 3.4s) */
+.motion .intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 50; pointer-events: none; background: radial-gradient(60% 50% at 50% 50%, rgba(14, 24, 54, .86) 30%, rgba(14, 24, 54, .4) 100%); animation: lift .5s ease 2.5s forwards; }
 .intro span { grid-area: 1 / 1; padding: 0 24px; text-align: center; opacity: 0; font: var(--em-style, italic) var(--em-weight, 400) clamp(2.8rem, 9vw, 8rem)/1 var(--serif); color: #e79a70; animation: flash .62s var(--e) calc(.25s + var(--n) * .55s) forwards; }
 .intro span:last-child { font: 500 clamp(1.7rem, 4.6vw, 3.8rem)/1.05 var(--sans); letter-spacing: -.03em; color: #fff; animation: settle .6s var(--e) 1.9s forwards; }
 @keyframes flash { 0% { opacity: 0; transform: translateY(40%); filter: blur(14px); } 25%, 70% { opacity: 1; transform: none; filter: none; } 100% { opacity: 0; transform: translateY(-40%); filter: blur(14px); } }
 @keyframes settle { from { opacity: 0; transform: translateY(40%); } to { opacity: 1; transform: none; } }
-@keyframes lift { to { transform: translateY(-100%); } }
+@keyframes lift { to { opacity: 0; visibility: hidden; } }
 
-.motion .hero h1 { transition-delay: 2.75s; }
-.motion .hero .lede { transition-delay: 2.9s; }
-.motion .hero .actions { transition-delay: 3.05s; }
-.motion .hero-tabs { transition-delay: 3.2s; }
+.motion .hero h1 { transition-delay: 3s; }
+.motion .hero .lede { transition-delay: 3.15s; }
+.motion .hero .actions { transition-delay: 3.3s; }
+.motion .hero-tabs { transition-delay: 3.45s; }
 /* only .on and .out animate, so a word resets below the line without sweeping back through view */
 .motion .rot em { transform: translateY(115%); }
 .motion .rot em.on, .motion .rot em.out { transition: transform .8s var(--e); }
