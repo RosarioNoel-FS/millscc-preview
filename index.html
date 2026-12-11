@@ -11,6 +11,16 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+<script>
+// A refresh replays the intro, so it starts at the top: no restored scroll position, and no leftover #section in the address.
+history.scrollRestoration = 'manual';
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload' && location.hash) history.replaceState(null, '', location.pathname + location.search);
+// Arriving at a section from another page (team page "Book a call"): go straight there, without the intro over it.
+if (location.hash) {
+  document.documentElement.classList.add('skip-intro');
+  addEventListener('load', () => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }));
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -57,7 +67,8 @@
   <div class="wrap"><p data-split data-steps=".w">Your trusted partner for state, local and federal government contracts.</p></div>
 </section>
 
-<section data-l="M" class="sec" id="services">
+<div id="services">
+<section data-l="M" class="sec">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="r">What we <em>deliver.</em></h2>
@@ -94,18 +105,19 @@
   </div>
 </section>
 
-<section data-l="I" class="serve" id="serve">
-  <div class="serve-img r" role="img" aria-label="A project team meeting around a table"><div></div></div>
-  <div class="serve-body">
+<section data-l="I" class="serve grow" id="serve">
+  <div class="serve-img" aria-hidden="true"><div></div></div>
+  <div class="wrap">
     <h2 class="r">Built for the <em>public sector.</em></h2>
-    <ol class="serve-list r">
+    <ul class="serve-list r">
       <li><b>Federal agencies</b><span>Programs that need outreach, partners and disciplined delivery.</span></li>
       <li><b>State government</b><span>Departments running statewide initiatives and campaigns.</span></li>
       <li><b>Local government</b><span>Cities, counties and community programs.</span></li>
       <li><b>Education and nonprofits</b><span>Institutions, nonprofits and small businesses doing public work.</span></li>
-    </ol>
+    </ul>
   </div>
 </section>
+</div>
 
 <section data-l="L" class="proof" id="proof">
   <div class="wrap">
@@ -113,18 +125,19 @@
       <h2 class="r">Trusted across the <em>public sector.</em></h2>
     </div>
 
-    <div class="wipe r"><div class="proof-grid">
-      <div class="stat r"><strong data-count="20" data-suffix="+">20+</strong><p>Years of combined team experience.</p></div>
-      <div class="stat r"><strong data-count="3">3</strong><p>Levels of government served: federal, state and local.</p></div>
-      <div class="stat r"><strong>00</strong><p>Government contracts supported. <span class="ph">placeholder</span></p></div>
-      <div class="stat r"><strong>$0M</strong><p>In contract value delivered. <span class="ph">placeholder</span></p></div>
-
-      <figure class="quote r">
+    <!-- A grid of mixed cards. Yellow tags mark what Lauren still has to supply; nothing here is invented. -->
+    <div class="bento">
+      <figure class="card card-photo r">
+        <img src="assets/team.jpg" alt="" loading="lazy">
+        <figcaption><span class="tag">Case study</span>One line on a past contract goes here: the program and the result. <span class="ph">placeholder</span></figcaption>
+      </figure>
+      <figure class="card card-quote r">
         <blockquote>A short quote from a contracting officer or program lead goes here: what Mills delivered and what changed because of it.</blockquote>
         <figcaption><b>Client name</b>Title, agency or organization <span class="ph">placeholder</span></figcaption>
       </figure>
-
-      <div class="certs r">
+      <div class="card card-copper stat r"><p>Years of combined team experience.</p><strong data-count="20" data-suffix="+">20+</strong></div>
+      <div class="card card-navy stat r"><p>Levels of government served: federal, state and local.</p><strong data-count="3">3</strong></div>
+      <div class="card certs r">
         <h3>Certifications and registrations <span class="ph">to confirm</span></h3>
         <ul>
           <li>SAM.gov registered</li>
@@ -133,66 +146,74 @@
           <li>State vendor registration</li>
         </ul>
       </div>
-    </div></div>
+      <div class="card stat r"><p>Government contracts supported. <span class="ph">placeholder</span></p><strong>00</strong></div>
+      <div class="card card-navy stat r"><p>In contract value delivered. <span class="ph">placeholder</span></p><strong>$0M</strong></div>
+    </div>
 
     <p class="logos-label r">Agencies and organizations we have worked with <span class="ph">logos to add</span></p>
-    <ul class="logos r" aria-label="Client logos, to be added">
-      <li>Client logo</li><li>Client logo</li><li>Client logo</li><li>Client logo</li><li>Client logo</li><li>Client logo</li>
-    </ul>
+    <!-- Moving strip: two identical lists side by side, each sliding left by its own width, so the loop has no seam.
+         For real logos put <img src="assets/logos/NAME.svg" alt="Agency name"> inside each <li>, in both lists. -->
+    <div class="logos r">
+      <ul aria-label="Client logos, to be added"><li>Client logo</li><li>Client logo</li><li>Client logo</li><li>Client logo</li><li>Client logo</li><li>Client logo</li><li>Client logo</li><li>Client logo</li></ul>
+      <ul aria-hidden="true"><li>Client logo</li><li>Client logo</li><li>Client logo</li><li>Client logo</li><li>Client logo</li><li>Client logo</li><li>Client logo</li><li>Client logo</li></ul>
+    </div>
   </div>
 </section>
 
-<section data-l="L" class="sec" id="approach">
+<section class="sec" id="approach">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="r">What working with Mills <em>looks like.</em></h2>
-      <p class="r">Scroll through the five steps. <span class="ph">sample visuals</span></p>
     </div>
-    <ol class="story">
-      <li class="step">
-        <span class="dot" aria-hidden="true">M</span>
-        <div><h3 data-split data-steps=".w">We map your needs and goals.</h3><p><b>Mapping:</b> an initial assessment of where the program stands and where it needs to go.</p></div>
-        <figure class="viz r" aria-hidden="true"><div class="viz-h">Needs assessment<span>Step 1</span></div><div class="row tk"><span>Program goals</span><b class="tick">✓</b></div><div class="row tk"><span>Audiences</span><b class="tick">✓</b></div><div class="row tk"><span>Stakeholders</span><b class="tick">✓</b></div><div class="row tk"><span>Constraints and risks</span><b class="tick">✓</b></div></figure>
-      </li>
-      <li class="step">
-        <span class="dot" aria-hidden="true">I</span>
-        <div><h3 data-split data-steps=".w">We tailor the plan to you.</h3><p><b>Individualization:</b> strategy and scope built around your specific requirements.</p></div>
-        <figure class="viz r" aria-hidden="true"><div class="viz-h">Project plan<span>Step 2</span></div><div class="row"><span>Discovery</span><i class="bar " style="--x:0%;--w:28%"></i></div><div class="row"><span>Strategy</span><i class="bar c" style="--x:18%;--w:34%"></i></div><div class="row"><span>Delivery</span><i class="bar " style="--x:40%;--w:46%"></i></div><div class="row"><span>Reporting</span><i class="bar c" style="--x:70%;--w:30%"></i></div></figure>
-      </li>
-      <li class="step">
-        <span class="dot" aria-hidden="true">L</span>
-        <div><h3 data-split data-steps=".w">We lead the work.</h3><p><b>Leadership:</b> guidance through challenges, with clear status at every stage.</p></div>
-        <figure class="viz r" aria-hidden="true"><div class="viz-h">Status report<span>Step 3</span></div><div class="row tk"><span>Communications</span><b class="pill">On track</b></div><div class="row tk"><span>Partnerships</span><b class="pill">On track</b></div><div class="row tk"><span>Milestones</span><b class="pill">On track</b></div><div class="meter"><i class="bar c" style="--x:0%;--w:68%"></i></div></figure>
-      </li>
-      <li class="step">
-        <span class="dot" aria-hidden="true">L</span>
-        <div><h3 data-split data-steps=".w">We keep your team supported.</h3><p><b>Learning:</b> ongoing resources and training so progress continues after handoff.</p></div>
-        <figure class="viz r" aria-hidden="true"><div class="viz-h">Team resources<span>Step 4</span></div><div class="row tk"><span>Outreach toolkit</span><b class="doc">Guide</b></div><div class="row tk"><span>Stakeholder playbook</span><b class="doc">Guide</b></div><div class="row tk"><span>Team training session</span><b class="doc">Workshop</b></div></figure>
-      </li>
-      <li class="step">
-        <span class="dot" aria-hidden="true">S</span>
-        <div><h3 data-split data-steps=".w">We deliver the outcome.</h3><p><b>Solutions:</b> obstacles cleared, results measured and reported.</p></div>
-        <figure class="viz r" aria-hidden="true"><div class="viz-h">Outcome report<span>Step 5</span></div><svg viewBox="0 0 300 110" preserveAspectRatio="none"><path pathLength="1" d="M4 96 L60 80 L110 84 L165 52 L215 44 L296 12"/></svg></figure>
-      </li>
-    </ol>
+  </div>
+  <div class="story">
+    <div class="story-pin wrap">
+      <p class="story-word" aria-hidden="true"><span>M</span><span>I</span><span>L</span><span>L</span><span>S</span></p>
+      <ol class="story-steps">
+        <li class="step r">
+          <span class="big" aria-hidden="true">M</span>
+          <div><h3>We map your needs and goals.</h3><p><b>Mapping:</b> an initial assessment of where the program stands and where it needs to go.</p></div>
+        </li>
+        <li class="step r">
+          <span class="big" aria-hidden="true">I</span>
+          <div><h3>We tailor the plan to you.</h3><p><b>Individualization:</b> strategy and scope built around your specific requirements.</p></div>
+        </li>
+        <li class="step r">
+          <span class="big" aria-hidden="true">L</span>
+          <div><h3>We lead the work.</h3><p><b>Leadership:</b> guidance through challenges, with clear status at every stage.</p></div>
+        </li>
+        <li class="step r">
+          <span class="big" aria-hidden="true">L</span>
+          <div><h3>We keep your team supported.</h3><p><b>Learning:</b> ongoing resources and training so progress continues after handoff.</p></div>
+        </li>
+        <li class="step r">
+          <span class="big" aria-hidden="true">S</span>
+          <div><h3>We deliver the outcome.</h3><p><b>Solutions:</b> obstacles cleared, results measured and reported.</p></div>
+        </li>
+      </ol>
+      <p class="story-count" aria-hidden="true"><span>01</span> / 05</p>
+    </div>
   </div>
 </section>
 
+<!-- grey behind both, so the contact band's shrinking side margins show grey, not white -->
+<div class="tail">
 <section data-l="S" class="about" id="about">
   <div class="wrap about-grid">
-    <figure class="r"><img src="assets/lauren.jpg" alt="Lauren Mills, Founder and CEO" loading="lazy"></figure>
+    <figure class="r"><a class="photo-link" href="team.html"><img src="assets/lauren.jpg" alt="Lauren Mills, Founder and CEO. Meet the team." loading="lazy"><span aria-hidden="true">Meet the team →</span></a></figure>
     <div>
-      <h2 class="r">Lauren Mills, <em>Founder and CEO.</em></h2>
-      <p class="r">Lauren has consulted with educational institutions, small businesses and nonprofit organizations, specializing in strategic marketing, branding and workforce development.</p>
-      <p class="r">She brings more than ten years in educational consulting, training and development, and project management, with a focus on increasing equity and engagement, particularly among adult learners of color.</p>
-      <ul class="tags r">
-        <li>Stakeholder relationship management</li><li>Strategic marketing</li><li>Branding</li><li>Workforce development</li><li>Video production</li><li>SEO and social media</li>
-      </ul>
+      <h2 class="r" data-split>Meet the <em>team.</em></h2>
+      <p class="r">With over two decades of combined experience, our team specializes in creating tailored solutions that meet the unique needs of our clients in the public sector.</p>
+      <p class="r">Led by Lauren Mills, Founder and CEO.</p>
+      <a class="team-pill r" href="team.html">
+        <span class="pill-faces" aria-hidden="true"><img src="assets/lauren-face.jpg" alt="" loading="lazy"></span>
+        <span class="pill-text">Meet the team</span>
+        <span class="pill-arrow" aria-hidden="true">→</span>
+      </a>
     </div>
   </div>
 </section>
-
-<section class="contact" id="contact">
+<section class="contact grow" id="contact">
   <div class="wrap contact-grid">
     <div>
       <h2 class="r">Have a contract to deliver? <em>Let's talk.</em></h2>
@@ -210,6 +231,7 @@
     </form>
   </div>
 </section>
+</div>
 
 </main>
 
@@ -290,10 +312,23 @@ if (motion) {
   };
   setTimeout(() => { tabs[0].classList.add('on'); setInterval(() => show((cur + 1) % ems.length), 2600); }, 2700);
 
+  const letters = [...document.querySelectorAll('[data-l]')], grows = [...document.querySelectorAll('.grow')];
+
+  // Public sector index: the row nearest the middle of the screen is lit; with a mouse, the row under it wins.
+  const rows = [...document.querySelectorAll('.serve-list li')], list = rows[0].parentElement;
+  const mid = el => { const r = el.getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - innerHeight * .55); };
+  let hovered = null;
+  const lit = () => { const near = hovered || rows.reduce((a, b) => mid(a) < mid(b) ? a : b); rows.forEach(r => r.classList.toggle('on', r === near)); };
+  list.classList.add('live');
+  if (matchMedia('(hover: hover)').matches) {
+    rows.forEach(r => r.addEventListener('mouseenter', () => { hovered = r; lit(); }));
+    list.addEventListener('mouseleave', () => { hovered = null; lit(); });
+  }
+
   const nav = document.querySelector('.nav'), photo = document.querySelector('.serve-img div');
   // [data-steps]: its items switch on one by one as the block travels up the screen.
   const steps = [...document.querySelectorAll('[data-steps]')].map(el => [el, [...el.querySelectorAll(el.dataset.steps)]]);
-  const story = document.querySelector('.story'), dots = [...story.querySelectorAll('.dot')];
+  const story = document.querySelector('.story'), stepEls = [...story.querySelectorAll('.step')], word = [...story.querySelectorAll('.story-word span')], counter = story.querySelector('.story-count span');
   let last = 0, queued = false;
   function frame() {
     queued = false;
@@ -307,10 +342,18 @@ if (motion) {
       const n = Math.ceil(p * items.length);
       items.forEach((it, i) => it.classList.toggle('on', i < n));
     });
-    // Scroll story: the copper rail grows with scroll and each step switches on as the rail reaches its dot.
+    // Approach: while the block is pinned, scroll progress picks which of the five steps shows.
     const sr = story.getBoundingClientRect();
-    story.style.setProperty('--rail', Math.max(0, Math.min(1, (vh * .6 - sr.top) / sr.height)));
-    dots.forEach(d => d.parentElement.classList.toggle('on', d.getBoundingClientRect().top < vh * .6));
+    const sp = Math.max(0, Math.min(1, -sr.top / (sr.height - vh))), cur = Math.min(4, Math.floor(sp * 5));
+    story.style.setProperty('--sp', sp); // drifts the photo behind the steps
+    stepEls.forEach((s, i) => { s.classList.toggle('on', i === cur); s.classList.toggle('past', i < cur); });
+    word.forEach((s, i) => s.classList.toggle('on', i <= cur));
+    counter.textContent = '0' + (cur + 1);
+    lit();
+    // .grow sections arrive as an inset panel and reach full width by the time they are a third of the way up
+    grows.forEach(el => el.style.setProperty('--g', Math.max(0, Math.min(1, (vh - el.getBoundingClientRect().top) / (vh * .65)))));
+    // the giant letters travel a little slower than their sections
+    letters.forEach(el => el.style.setProperty('--ly', (vh - el.getBoundingClientRect().top) * .1 + 'px'));
     const r = photo.getBoundingClientRect();
     photo.style.setProperty('--y', (r.top + r.height / 2 - vh / 2) * -.06 + 'px');
   }

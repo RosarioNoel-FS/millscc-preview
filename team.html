@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Meet the team | Mills Consulting &amp; Contracting</title>
+<meta name="description" content="The team behind Mills Consulting &amp; Contracting, led by founder and CEO Lauren Mills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a href="index.html#top" class="nav-logo" aria-label="Mills Consulting &amp; Contracting, home"><img src="assets/logo-white.png" alt=""></a>
+  <nav aria-label="Main">
+    <a href="index.html#services">Services</a>
+    <a href="index.html#serve">Who we serve</a>
+    <a href="index.html#proof">Results</a>
+    <a href="index.html#approach">Approach</a>
+    <a href="index.html#about">About</a>
+  </nav>
+  <a href="index.html#contact" class="btn btn-light btn-sm">Book a call</a>
+</header>
+
+<main id="main">
+
+<section class="team-hero">
+  <div class="wrap">
+    <h1 class="r">Meet the <em>team.</em></h1>
+    <p class="lede r">With over two decades of combined experience, our team specializes in creating tailored solutions that meet the unique needs of our clients in the public sector.</p>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap about-grid">
+    <figure class="r"><img src="assets/lauren.jpg" alt="Lauren Mills, Founder and CEO"></figure>
+    <div>
+      <h2 class="r">Lauren Mills</h2>
+      <p class="team-role r">Founder and CEO</p>
+      <p class="r">Lauren has consulted with educational institutions, small businesses and nonprofit organizations, specializing in strategic marketing, branding and workforce development.</p>
+      <p class="r">She brings more than ten years in educational consulting, training and development, and project management, with a focus on increasing equity and engagement, particularly among adult learners of color.</p>
+      <ul class="tags r">
+        <li>Stakeholder relationship management</li><li>Strategic marketing</li><li>Branding</li><li>Workforce development</li><li>Video production</li><li>SEO and social media</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="r">The team.</h2>
+    </div>
+    <!-- To add a person: copy one card, put their photo in assets/ and swap the + for <img src="assets/NAME.jpg" alt="">, then remove the yellow tag -->
+    <ul class="team-grid">
+      <li class="team-card r">
+        <div class="team-photo" aria-hidden="true">+</div>
+        <h3>Team member</h3>
+        <p>Role <span class="ph">placeholder</span></p>
+      </li>
+      <li class="team-card r">
+        <div class="team-photo" aria-hidden="true">+</div>
+        <h3>Team member</h3>
+        <p>Role <span class="ph">placeholder</span></p>
+      </li>
+      <li class="team-card r">
+        <div class="team-photo" aria-hidden="true">+</div>
+        <h3>Team member</h3>
+        <p>Role <span class="ph">placeholder</span></p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <h2 class="r">Have a contract to deliver? <em>Let's talk.</em></h2>
+    <p class="actions r"><a href="index.html#contact" class="btn btn-light">Book a call <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <img src="assets/logo-white.png" alt="Mills Consulting &amp; Contracting" loading="lazy">
+    <nav aria-label="Footer">
+      <a href="index.html#services">Services</a><a href="index.html#serve">Who we serve</a><a href="index.html#proof">Results</a><a href="index.html#approach">Approach</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a>
+    </nav>
+    <nav aria-label="Social">
+      <a href="https://www.linkedin.com/company/millsconsultingcontracting/">LinkedIn</a><a href="https://www.instagram.com/_millscc">Instagram</a>
+    </nav>
+    <p>© 2026 Mills Consulting &amp; Contracting LLC</p>
+  </div>
+</footer>
+
+<script>
+// Reveal on scroll, as on the home page; with reduced motion nothing is hidden.
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.r').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
