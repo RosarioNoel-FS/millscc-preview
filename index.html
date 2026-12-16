@@ -5,26 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Mills Consulting &amp; Contracting | Government Contract Consulting</title>
-<meta name="description" content="Marketing, strategic partnerships and project management for federal, state and local government contracts.">
+<meta name="description" content="Marketing, strategic partnerships and event management for federal, state and local government contracts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+<!-- Two contact forms to compare: the plain one by default, the one-question-at-a-time one at ?form=b. Delete the loser and this line. -->
+<script>if (new URLSearchParams(location.search).get('form') === 'a') document.documentElement.classList.add('form-a') // the one-question form is the default; ?form=a shows the classic one</script>
 <script>
-// A refresh replays the intro, so it starts at the top: no restored scroll position, and no leftover #section in the address.
+// A refresh starts at the top: no restored scroll position, and no leftover #section in the address.
 history.scrollRestoration = 'manual';
 if (performance.getEntriesByType('navigation')[0]?.type === 'reload' && location.hash) history.replaceState(null, '', location.pathname + location.search);
-// Arriving at a section from another page (team page "Book a call"): go straight there, without the intro over it.
+// Arriving at a section from another page (team page "Book a call"): go straight there.
 if (location.hash) {
-  document.documentElement.classList.add('skip-intro');
   addEventListener('load', () => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }));
 }
 </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="intro" aria-hidden="true"><span>Marketing.</span><span>Partnerships.</span><span>Project management.</span><span>For government contracts.</span></div>
 
 <header class="nav">
   <a href="#top" class="nav-logo" aria-label="Mills Consulting &amp; Contracting, home"><img src="assets/logo-white.png" alt=""></a>
@@ -34,6 +34,7 @@ if (location.hash) {
     <a href="#proof">Results</a>
     <a href="#approach">Approach</a>
     <a href="#about">About</a>
+    <a href="work-with-lauren.html">Work with Lauren</a>
   </nav>
   <a href="#contact" class="btn btn-light btn-sm">Book a call</a>
 </header>
@@ -44,9 +45,9 @@ if (location.hash) {
   <video class="hero-vid" muted loop playsinline preload="none" data-src="assets/hero-loop.mp4" aria-hidden="true"></video>
   <div class="wrap">
     <h1 class="r">
-      <span class="h1-static">Marketing, partnerships and project management for government contracts.</span>
+      <span class="h1-static">Marketing, partnerships and event management for government contracts.</span>
       <span class="h1-live" aria-hidden="true">
-        <span class="rot"><em class="on">Marketing</em><em>Partnerships</em><em>Project management</em></span>
+        <span class="rot"><em class="on">Marketing</em><em>Partnerships</em><em>Event management</em></span>
         for government contracts.
       </span>
     </h1>
@@ -58,13 +59,21 @@ if (location.hash) {
     <nav class="hero-tabs r" aria-label="Services">
       <a href="#services"><span>01</span>Marketing &amp; communications</a>
       <a href="#services"><span>02</span>Strategic partnerships</a>
-      <a href="#services"><span>03</span>Project management</a>
+      <a href="#services"><span>03</span>Event management</a>
     </nav>
   </div>
 </section>
 
 <section class="fill">
-  <div class="wrap"><p data-split data-steps=".w">Your trusted partner for state, local and federal government contracts.</p></div>
+  <div class="wrap">
+    <p data-split data-steps=".w">We make complex public programs easier to understand and act on.</p>
+    <!-- Plain facts block her team asked for; wording taken from Lauren's own mock-up -->
+    <div class="facts r">
+      <div><h3>What we do</h3><p>Marketing &amp; communications<br>Strategic partnerships<br>Event management</p></div>
+      <div><h3>Who we serve</h3><p>Government agencies, colleges, and workforce and apprenticeship organizations, nationwide.</p></div>
+      <div><h3>Contracting</h3><p>SAM.gov registered <span class="ph">UEI and NAICS to add</span></p></div>
+    </div>
+  </div>
 </section>
 
 <div id="services">
@@ -96,10 +105,10 @@ if (location.hash) {
     <article class="svc" tabindex="0">
       <span class="svc-n">03</span>
       <div>
-        <h3>Project Management</h3>
-        <p>On schedule, within budget, up to standard.</p>
+        <h3>Event Management</h3>
+        <p>Conferences, convenings and summits, start to finish. <span class="ph">copy to confirm</span></p>
       </div>
-      <ul><li>Project planning</li><li>Risk management</li><li>Quality assurance</li><li>Performance monitoring</li></ul>
+      <ul><li>Event planning</li><li>Venue and logistics</li><li>Agenda and speakers</li><li>On-site management</li></ul>
     </article>
     </div>
   </div>
@@ -127,10 +136,6 @@ if (location.hash) {
 
     <!-- A grid of mixed cards. Yellow tags mark what Lauren still has to supply; nothing here is invented. -->
     <div class="bento">
-      <figure class="card card-photo r">
-        <img src="assets/team.jpg" alt="" loading="lazy">
-        <figcaption><span class="tag">Case study</span>One line on a past contract goes here: the program and the result. <span class="ph">placeholder</span></figcaption>
-      </figure>
       <figure class="card card-quote r">
         <blockquote>A short quote from a contracting officer or program lead goes here: what Mills delivered and what changed because of it.</blockquote>
         <figcaption><b>Client name</b>Title, agency or organization <span class="ph">placeholder</span></figcaption>
@@ -160,38 +165,62 @@ if (location.hash) {
   </div>
 </section>
 
+<!-- Case studies, in the Between Worlds layout. The first links to the contact section, as Lauren asked; CCC2HBCU has enough media for its own page (ccc2hbcu.html).
+     Copy is Lauren's own, from the "past performance" block of her mock-up (from-lauren/MillsCC website mockup v4.html). Yellow tags are hers. -->
+<article class="case">
+  <div class="wrap case-split">
+    <div>
+    <h3 class="r"><a href="#contact">ApprenticeshipNC<span aria-hidden="true">↗</span></a></h3>
+    <p class="case-meta r">Outreach campaign · NC Community College System · 2023–2024</p>
+    <p class="case-copy r"><b>What we owned.</b> Equity outreach to bring underrepresented communities into registered apprenticeship: audience plan, plain-language messaging, and multichannel execution.</p>
+    <a class="team-pill r" href="#contact"><span class="pill-text">Ask us about this project</span><span class="pill-arrow" aria-hidden="true">→</span></a>
+    </div>
+    <!-- 20 plain marks plus 5 copper ones: 25% more, and nothing else implied. -->
+    <div class="case-metric r">
+      <p class="metric-n" data-count="25" data-suffix="%">25%</p>
+      <div class="metric-ticks" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i><i style="--k:18"></i><i style="--k:19"></i><i style="--k:20"></i><i style="--k:21"></i><i style="--k:22"></i><i style="--k:23"></i><i style="--k:24"></i></div>
+      <p class="metric-cap">increase in contacts. One more for every four. <span class="ph">define contacts</span> <span class="ph">measurement period</span></p>
+    </div>
+  </div>
+</article>
+<article class="case">
+  <video class="case-bg" muted loop playsinline preload="none" data-src="assets/case-summit.mp4#t=6" aria-hidden="true"></video>
+  <div class="wrap case-split">
+    <div>
+    <h3 class="r"><a href="ccc2hbcu.html">CCC2HBCU Transfer Summit and Caravan<span aria-hidden="true">↗</span></a></h3>
+    <p class="case-meta r">Summit and multi-city tour · Baltimore, June 2026 · California, Nov 2026</p>
+    <p class="case-copy r"><b>What we owned.</b> Event logistics for a national transfer summit (budget, capacity planning, registration, hotel, partner one-on-ones, agendas) plus a two-week, multi-city college tour.</p>
+    <a class="team-pill r" href="ccc2hbcu.html"><span class="pill-text">See the full case study</span><span class="pill-arrow" aria-hidden="true">→</span></a>
+    <dl class="case-stats r">
+      <div><dt>250</dt><dd>attendees at the June 2026 summit <span class="ph">sample number, replace from host report</span></dd></div>
+    </dl>
+    <p class="case-note"><span class="ph">photo choice and permission to confirm</span></p>
+    </div>
+    <a class="case-fan r" href="ccc2hbcu.html" aria-label="CCC2HBCU case study" tabindex="-1"><img src="assets/case-summit-8022.jpg" alt="A speaker beside a CCC2HBCU welcome sign" loading="lazy"><img src="assets/case-summit-8515.jpg" alt="A full room of attendees listening to a session" loading="lazy"><img src="assets/case-summit-8127.jpg" alt="A panelist speaking into a microphone" loading="lazy"></a>
+  </div>
+</article>
+
 <section class="sec" id="approach">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="r">What working with Mills <em>looks like.</em></h2>
     </div>
   </div>
-  <div class="story">
-    <div class="story-pin wrap">
-      <p class="story-word" aria-hidden="true"><span>M</span><span>I</span><span>L</span><span>L</span><span>S</span></p>
-      <ol class="story-steps">
-        <li class="step r">
-          <span class="big" aria-hidden="true">M</span>
-          <div><h3>We map your needs and goals.</h3><p><b>Mapping:</b> an initial assessment of where the program stands and where it needs to go.</p></div>
-        </li>
-        <li class="step r">
-          <span class="big" aria-hidden="true">I</span>
-          <div><h3>We tailor the plan to you.</h3><p><b>Individualization:</b> strategy and scope built around your specific requirements.</p></div>
-        </li>
-        <li class="step r">
-          <span class="big" aria-hidden="true">L</span>
-          <div><h3>We lead the work.</h3><p><b>Leadership:</b> guidance through challenges, with clear status at every stage.</p></div>
-        </li>
-        <li class="step r">
-          <span class="big" aria-hidden="true">L</span>
-          <div><h3>We keep your team supported.</h3><p><b>Learning:</b> ongoing resources and training so progress continues after handoff.</p></div>
-        </li>
-        <li class="step r">
-          <span class="big" aria-hidden="true">S</span>
-          <div><h3>We deliver the outcome.</h3><p><b>Solutions:</b> obstacles cleared, results measured and reported.</p></div>
-        </li>
+  <!-- Five stops on a road. shortcut: step names and lines are stand-ins until Lauren sends the five from her contract. -->
+  <div class="wrap">
+    <div class="road r">
+      <!-- the same road twice: a faint dotted track, and the copper line that draws over it -->
+      <svg class="road-ghost" viewBox="0 0 1100 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 L200 80 Q300 -20 400 80 T600 80 T800 80 T1000 80 L1100 80"/></svg>
+      <svg class="road-line" viewBox="0 0 1100 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 L200 80 Q300 -20 400 80 T600 80 T800 80 T1000 80 L1100 80"/></svg>
+      <span class="road-start">Start here</span>
+      <ol>
+        <li class="r"><span class="road-n">01</span><h3>Discovery</h3><p>We learn the program, the audience and the goal.</p></li>
+        <li class="r"><span class="road-n">02</span><h3>Kickoff</h3><p>Roles, schedule and approvals are agreed.</p></li>
+        <li class="r"><span class="road-n">03</span><h3>Project plan</h3><p>A written plan with milestones and owners.</p></li>
+        <li class="r"><span class="road-n">04</span><h3>Status checks</h3><p>Regular updates, so you always know where things stand.</p></li>
+        <li class="r"><span class="road-n">05</span><h3>Closeout</h3><p>Results measured and reported.</p></li>
       </ol>
-      <p class="story-count" aria-hidden="true"><span>01</span> / 05</p>
+      <p class="road-note"><span class="ph">steps to confirm</span></p>
     </div>
   </div>
 </section>
@@ -204,7 +233,7 @@ if (location.hash) {
     <div>
       <h2 class="r" data-split>Meet the <em>team.</em></h2>
       <p class="r">With over two decades of combined experience, our team specializes in creating tailored solutions that meet the unique needs of our clients in the public sector.</p>
-      <p class="r">Led by Lauren Mills, Founder and CEO.</p>
+      <p class="r">Led by Lauren Mills, Founder and CEO. <a href="work-with-lauren.html">Work with Lauren directly →</a></p>
       <a class="team-pill r" href="team.html">
         <span class="pill-faces" aria-hidden="true"><img src="assets/lauren-face.jpg" alt="" loading="lazy"></span>
         <span class="pill-text">Meet the team</span>
@@ -220,15 +249,41 @@ if (location.hash) {
       <p class="lede r">Tell us about the program or solicitation. We will reply with next steps and our capabilities statement.</p>
       <p class="r"><a class="mail" href="mailto:contact@millscc.com">contact@millscc.com</a></p>
     </div>
-    <!-- shortcut: form is not wired to a mail service yet; connect Web3Forms before launch -->
-    <form class="r" onsubmit="event.preventDefault();this.querySelector('output').textContent='Preview only: the form is not connected yet.'">
-      <label>Full name<input name="name" required autocomplete="name"></label>
-      <label>Agency or organization<input name="org" autocomplete="organization"></label>
-      <label>Email<input name="email" type="email" required autocomplete="email"></label>
-      <label>How can we help?<textarea name="message" rows="4" required></textarea></label>
-      <button class="btn btn-light">Send message <span aria-hidden="true">→</span></button>
-      <output role="status"></output>
-    </form>
+    <!-- shortcut: neither form is wired to a mail service yet; post to Web3Forms in the submit handler before launch -->
+    <div class="lead r">
+      <form class="form-a" data-lead>
+        <label>Full name<input name="name" required autocomplete="name"></label>
+        <label>Agency or organization<input name="org" autocomplete="organization"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <fieldset class="picks"><legend>What do you need?</legend><label><input type="radio" name="service" value="Marketing and communications"><span>Marketing &amp; communications</span></label><label><input type="radio" name="service" value="Strategic partnerships"><span>Strategic partnerships</span></label><label><input type="radio" name="service" value="Event management"><span>Event management</span></label></fieldset>
+        <fieldset class="picks"><legend>When do you need it?</legend><label><input type="radio" name="timeline" value="this month"><span>This month</span></label><label><input type="radio" name="timeline" value="this quarter"><span>This quarter</span></label><label><input type="radio" name="timeline" value="no fixed date yet"><span>Just exploring</span></label></fieldset>
+        <label>Anything else we should know?<textarea name="message" rows="3"></textarea></label>
+        <button class="btn btn-light">Send message <span aria-hidden="true">→</span></button>
+      </form>
+
+      <!-- One question at a time. Without the script every question simply shows, as one long form. -->
+      <form class="form-b quiz" data-lead novalidate>
+        <p class="quiz-n">Question <span>1</span> of 4</p>
+        <p class="quiz-bar" aria-hidden="true"><i></i></p>
+        <fieldset class="q picks"><legend>What can we help you deliver?</legend><label><input type="radio" name="service" value="Marketing and communications"><span>Marketing &amp; communications</span></label><label><input type="radio" name="service" value="Strategic partnerships"><span>Strategic partnerships</span></label><label><input type="radio" name="service" value="Event management"><span>Event management</span></label></fieldset>
+        <fieldset class="q picks"><legend>Who are you with?</legend><label><input type="radio" name="type" value="a federal agency"><span>Federal agency</span></label><label><input type="radio" name="type" value="a state government"><span>State government</span></label><label><input type="radio" name="type" value="a local government"><span>Local government</span></label><label><input type="radio" name="type" value="an education or nonprofit organization"><span>Education or nonprofit</span></label><label><input type="radio" name="type" value="another kind of organization"><span>Something else</span></label></fieldset>
+        <fieldset class="q picks"><legend>When do you need it?</legend><label><input type="radio" name="timeline" value="this month"><span>This month</span></label><label><input type="radio" name="timeline" value="this quarter"><span>This quarter</span></label><label><input type="radio" name="timeline" value="no fixed date yet"><span>Just exploring</span></label></fieldset>
+        <fieldset class="q">
+          <legend>Where can we reach you?</legend>
+          <p class="quiz-sum" aria-live="polite"></p>
+          <label>Full name<input name="name" required autocomplete="name"></label>
+          <label>Agency or organization<input name="org" autocomplete="organization"></label>
+          <label>Email<input name="email" type="email" required autocomplete="email"></label>
+          <button class="btn btn-light">Request next steps <span aria-hidden="true">→</span></button>
+        </fieldset>
+        <button type="button" class="quiz-back" hidden>← Back</button>
+      </form>
+
+      <div class="sent" hidden tabindex="-1">
+        <h3>Thank you.</h3>
+        <p>We have your details and will be in touch. <span class="ph">preview only: not connected yet</span></p>
+      </div>
+    </div>
   </div>
 </section>
 </div>
@@ -239,7 +294,7 @@ if (location.hash) {
   <div class="wrap foot-grid">
     <img src="assets/logo-white.png" alt="Mills Consulting &amp; Contracting" loading="lazy">
     <nav aria-label="Footer">
-      <a href="#services">Services</a><a href="#serve">Who we serve</a><a href="#proof">Results</a><a href="#approach">Approach</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#services">Services</a><a href="#serve">Who we serve</a><a href="#proof">Results</a><a href="#approach">Approach</a><a href="#about">About</a><a href="work-with-lauren.html">Work with Lauren</a><a href="#contact">Contact</a>
     </nav>
     <nav aria-label="Social">
       <a href="https://www.linkedin.com/company/millsconsultingcontracting/">LinkedIn</a><a href="https://www.instagram.com/_millscc">Instagram</a>
@@ -271,6 +326,31 @@ if (!motion) openFirst();
 panels.forEach(p => ['mouseenter', 'focus', 'click'].forEach(ev => p.addEventListener(ev, () => openPanel(p))));
 document.querySelectorAll('.hero-tabs a').forEach((t, i) => t.addEventListener('click', () => openPanel(panels[i])));
 
+// Contact forms. Sending swaps the form for a thank-you; the one-question form uses submit (Enter) to move on until its last step.
+const quiz = document.querySelector('.quiz'), qs = [...quiz.querySelectorAll('.q')], back = quiz.querySelector('.quiz-back');
+let q = 0;
+function go(i, focus = true) {
+  q = i;
+  qs.forEach((el, j) => el.classList.toggle('on', j === i));
+  quiz.style.setProperty('--q', (i + 1) / qs.length);
+  quiz.querySelector('.quiz-n span').textContent = i + 1;
+  back.hidden = !i;
+  const v = n => quiz.elements[n].value;
+  if (i === qs.length - 1) quiz.querySelector('.quiz-sum').textContent = `${v('service')} for ${v('type')}, ${v('timeline')}.`;
+  if (focus) qs[i].querySelector('input').focus({ preventScroll: true });
+}
+quiz.classList.add('live'); go(0, false);
+back.addEventListener('click', () => go(q - 1));
+// A mouse or finger pick moves on by itself; arrow keys only choose (their clicks have detail 0), then Enter moves on.
+quiz.addEventListener('click', e => { if (e.target.type === 'radio' && e.detail) setTimeout(() => go(q + 1), 220); });
+document.querySelectorAll('[data-lead]').forEach(f => f.addEventListener('submit', e => {
+  e.preventDefault();
+  if (f === quiz && q < qs.length - 1) { if (qs[q].querySelector(':checked')) go(q + 1); return; }
+  if (!f.reportValidity()) return;
+  const sent = document.querySelector('.sent');
+  f.hidden = true; sent.hidden = false; sent.focus({ preventScroll: true });
+}));
+
 function count(el) {
   if (!motion) return;
   const to = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now();
@@ -282,8 +362,8 @@ function count(el) {
 }
 
 if (motion) {
-  const vid = document.querySelector('.hero-vid');
-  vid.src = vid.dataset.src; vid.play().catch(() => {}); // only with motion allowed; otherwise the still shows
+  // only with motion allowed; otherwise each video's still shows
+  document.querySelectorAll('video[data-src]').forEach(vid => { vid.src = vid.dataset.src; vid.play().catch(() => {}); });
   // Wrap each word so headlines can rise word by word and the statement can fill in.
   document.querySelectorAll('[data-split]').forEach(el => {
     let i = 0;
@@ -301,7 +381,7 @@ if (motion) {
     walk(el);
   });
 
-  // Hero headline cycles the three services once the intro has lifted; the tab bars keep time.
+  // Hero headline cycles the three services once the hero has landed; the tab bars keep time.
   const ems = [...document.querySelectorAll('.rot em')], tabs = [...document.querySelectorAll('.hero-tabs a')];
   let cur = 0;
   const show = i => {
@@ -310,7 +390,7 @@ if (motion) {
     cur = i;
     ems[i].classList.add('on'); tabs[i].classList.add('on');
   };
-  setTimeout(() => { tabs[0].classList.add('on'); setInterval(() => show((cur + 1) % ems.length), 2600); }, 2700);
+  setTimeout(() => { tabs[0].classList.add('on'); setInterval(() => show((cur + 1) % ems.length), 2600); }, 900);
 
   const letters = [...document.querySelectorAll('[data-l]')], grows = [...document.querySelectorAll('.grow')];
 
@@ -328,7 +408,6 @@ if (motion) {
   const nav = document.querySelector('.nav'), photo = document.querySelector('.serve-img div');
   // [data-steps]: its items switch on one by one as the block travels up the screen.
   const steps = [...document.querySelectorAll('[data-steps]')].map(el => [el, [...el.querySelectorAll(el.dataset.steps)]]);
-  const story = document.querySelector('.story'), stepEls = [...story.querySelectorAll('.step')], word = [...story.querySelectorAll('.story-word span')], counter = story.querySelector('.story-count span');
   let last = 0, queued = false;
   function frame() {
     queued = false;
@@ -342,13 +421,6 @@ if (motion) {
       const n = Math.ceil(p * items.length);
       items.forEach((it, i) => it.classList.toggle('on', i < n));
     });
-    // Approach: while the block is pinned, scroll progress picks which of the five steps shows.
-    const sr = story.getBoundingClientRect();
-    const sp = Math.max(0, Math.min(1, -sr.top / (sr.height - vh))), cur = Math.min(4, Math.floor(sp * 5));
-    story.style.setProperty('--sp', sp); // drifts the photo behind the steps
-    stepEls.forEach((s, i) => { s.classList.toggle('on', i === cur); s.classList.toggle('past', i < cur); });
-    word.forEach((s, i) => s.classList.toggle('on', i <= cur));
-    counter.textContent = '0' + (cur + 1);
     lit();
     // .grow sections arrive as an inset panel and reach full width by the time they are a third of the way up
     grows.forEach(el => el.style.setProperty('--g', Math.max(0, Math.min(1, (vh - el.getBoundingClientRect().top) / (vh * .65)))));
