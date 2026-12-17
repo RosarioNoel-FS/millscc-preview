@@ -290,6 +290,16 @@ h2 em { font-style: normal; }
 .motion .wl-strip li.r.in { transform: none; }
 .motion .wl-strip img { transform: scale(1.18); transition: transform 1.6s var(--e) calc(var(--n) * .1s); }
 .motion .wl-strip .in img { transform: none; }
+/* Fan-out: the work photos start stacked behind the portrait and spread into their row as the page scrolls.
+   The page script sets --dx, --dy, --s, --tilt (where the stack sits) and --q (1 stacked, 0 landed). */
+@media (min-width: 961px) {
+  .motion .wl-photo { z-index: 1; }
+  .motion .wl-strip li.r, .motion .wl-strip li.r.in { opacity: 1; transition: none; will-change: transform; animation: deck-in .7s 1.5s both;
+    transform: translate(calc(var(--dx, 0px) * var(--q, 0)), calc(var(--dy, 0px) * var(--q, 0))) rotate(calc(var(--tilt, 0deg) * var(--q, 0))) scale(calc(1 + (var(--s, 1) - 1) * var(--q, 0))); }
+  .motion .wl-strip img { transform: none; transition: none; }
+  .motion .wl-strip figcaption { opacity: calc(1 - var(--q, 0) * 4); }
+}
+@keyframes deck-in { from { opacity: 0; } }
 .motion .offer.r { transform: translateY(64px); transition-duration: 1s; }
 .motion .offer.r.in { transform: none; }
 .motion .offer-n { display: inline-block; opacity: 0; transform: translateY(-18px); transition: opacity .7s .3s, transform .9s var(--e) .3s; }
