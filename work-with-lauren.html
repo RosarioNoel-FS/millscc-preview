@@ -20,12 +20,11 @@
   <a href="index.html#top" class="nav-logo" aria-label="Mills Consulting &amp; Contracting, home"><img src="assets/logo-white.png" alt=""></a>
   <nav aria-label="Main">
     <a href="index.html#services">Services</a>
-    <a href="index.html#proof">Results</a>
+    <a href="index.html#work">Work</a>
     <a href="index.html#approach">Approach</a>
     <a href="index.html#about">About</a>
-    <a href="work-with-lauren.html" aria-current="page">Work with Lauren</a>
   </nav>
-  <a href="#contact" class="btn btn-light btn-sm">Let’s talk</a>
+  <a href="#contact" class="btn btn-accent btn-sm">Let’s talk <span aria-hidden="true">→</span></a>
 </header>
 
 <!-- Copy on this page is Lauren's own (from-lauren/work-with-lauren.html). Yellow tags are hers: details she still has to confirm. -->
@@ -50,16 +49,10 @@
   </div>
 </section>
 
+<!-- Photo reel that drifts sideways (pauses under the pointer). The second list is a copy so the loop has no seam; it is hidden from screen readers. -->
 <section class="wl-strip" aria-label="Lauren at work">
-  <div class="wrap">
-    <ul>
-      <li class="r"><figure><img src="assets/wl-unite.jpg" alt="Lauren beside a UNCF UNITE summit banner" loading="lazy"><figcaption>UNCF UNITE summit</figcaption></figure></li>
-      <li class="r"><figure><img src="assets/wl-hbcu-week.jpg" alt="Lauren beside a National HBCU Week Conference banner" loading="lazy"><figcaption>National HBCU Week Conference</figcaption></figure></li>
-      <li class="r"><figure><img src="assets/wl-boyd.jpg" alt="Lauren at the Boyd Innovation Center" loading="lazy"><figcaption>Boyd Innovation Center</figcaption></figure></li>
-      <li class="r"><figure><img src="assets/wl-forge.jpg" alt="Lauren with a host at Forge Greensboro" loading="lazy"><figcaption>Forge Greensboro</figcaption></figure></li>
-    </ul>
-    <p><span class="ph">photo choice and captions to confirm</span></p>
-  </div>
+  <div class="wl-reel"><ul><li><figure><img src="assets/wl-unite.jpg" alt="Lauren beside a UNCF UNITE summit banner" loading="lazy"><figcaption>UNCF UNITE summit</figcaption></figure></li><li><figure><img src="assets/case-summit-8249.jpg" alt="" loading="lazy"></figure></li><li><figure><img src="assets/wl-hbcu-week.jpg" alt="Lauren beside a National HBCU Week Conference banner" loading="lazy"><figcaption>National HBCU Week Conference</figcaption></figure></li><li><figure><img src="assets/case-summit-8515.jpg" alt="" loading="lazy"></figure></li><li><figure><img src="assets/wl-boyd.jpg" alt="Lauren at the Boyd Innovation Center" loading="lazy"><figcaption>Boyd Innovation Center</figcaption></figure></li><li><figure><img src="assets/case-summit-8127.jpg" alt="" loading="lazy"></figure></li><li><figure><img src="assets/wl-forge.jpg" alt="Lauren with a host at Forge Greensboro" loading="lazy"><figcaption>Forge Greensboro</figcaption></figure></li><li><figure><img src="assets/case-summit-8635.jpg" alt="" loading="lazy"></figure></li></ul><ul aria-hidden="true"><li><figure><img src="assets/wl-unite.jpg" alt="Lauren beside a UNCF UNITE summit banner" loading="lazy"><figcaption>UNCF UNITE summit</figcaption></figure></li><li><figure><img src="assets/case-summit-8249.jpg" alt="" loading="lazy"></figure></li><li><figure><img src="assets/wl-hbcu-week.jpg" alt="Lauren beside a National HBCU Week Conference banner" loading="lazy"><figcaption>National HBCU Week Conference</figcaption></figure></li><li><figure><img src="assets/case-summit-8515.jpg" alt="" loading="lazy"></figure></li><li><figure><img src="assets/wl-boyd.jpg" alt="Lauren at the Boyd Innovation Center" loading="lazy"><figcaption>Boyd Innovation Center</figcaption></figure></li><li><figure><img src="assets/case-summit-8127.jpg" alt="" loading="lazy"></figure></li><li><figure><img src="assets/wl-forge.jpg" alt="Lauren with a host at Forge Greensboro" loading="lazy"><figcaption>Forge Greensboro</figcaption></figure></li><li><figure><img src="assets/case-summit-8635.jpg" alt="" loading="lazy"></figure></li></ul></div>
+  <div class="wrap"><p><span class="ph">photo choice and captions to confirm</span></p></div>
 </section>
 
 <section class="wl-ways" id="ways">
@@ -229,12 +222,12 @@
   <div class="wrap foot-grid">
     <img src="assets/logo-white.png" alt="Mills Consulting &amp; Contracting" loading="lazy">
     <nav aria-label="Footer">
-      <a href="index.html#services">Services</a><a href="index.html#proof">Results</a><a href="index.html#approach">Approach</a><a href="index.html#about">About</a><a href="work-with-lauren.html">Work with Lauren</a><a href="#contact">Contact</a>
+      <a href="index.html#services">Services</a><a href="index.html#work">Work</a><a href="index.html#approach">Approach</a><a href="index.html#about">About</a><a href="work-with-lauren.html">Work with Lauren</a><a href="#contact">Contact</a>
     </nav>
     <nav aria-label="Social">
       <a href="https://www.linkedin.com/company/millsconsultingcontracting/">LinkedIn</a><a href="https://www.instagram.com/_millscc">Instagram</a>
     </nav>
-    <p>© 2026 Mills Consulting &amp; Contracting LLC</p>
+    <p><span>© 2026 Mills Consulting &amp; Contracting LLC</span><a href="privacy.html">Privacy</a><a href="privacy.html#cookies">Cookies</a></p>
   </div>
 </footer>
 
@@ -242,24 +235,6 @@
 // Reveal on scroll, as on the home page; with reduced motion nothing is hidden.
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll('.r').forEach(el => io.observe(el));
-// Fan-out: measure how far each work photo sits from the portrait, then let the scroll carry it to its place in the row.
-const deck = [...document.querySelectorAll('.wl-strip li')], portrait = document.querySelector('.wl-photo'), wide = matchMedia('(min-width: 961px)');
-const mid = el => { let x = el.offsetWidth / 2, y = el.offsetHeight / 2; for (let e = el; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return [x, y]; };
-let land = 1;
-const fan = () => { const p = wide.matches ? Math.min(1, scrollY / land) : 1, q = 1 - p * p * (3 - 2 * p); deck.forEach(li => li.style.setProperty('--q', q)); };
-const measure = () => {
-  const [px, py] = mid(portrait);
-  deck.forEach((li, i) => {
-    const [x, y] = mid(li);
-    li.style.setProperty('--dx', px - x + [-24, 22, -12, 28][i] + 'px');
-    li.style.setProperty('--dy', py - y + [8, -14, 18, -6][i] + 'px');
-    li.style.setProperty('--tilt', [-7, 5, 3, -6][i] + 'deg');
-    li.style.setProperty('--s', portrait.offsetWidth * .92 / li.offsetWidth);
-  });
-  land = Math.max(1, mid(deck[0])[1] - innerHeight * .55);
-  fan();
-};
-if (document.documentElement.classList.contains('motion')) { measure(); addEventListener('load', measure); addEventListener('resize', measure); addEventListener('scroll', fan, { passive: true }); }
 // An offer's button pre-selects that offer in the form.
 const form = document.querySelector('form'), sent = document.querySelector('.sent');
 document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => { form.interest.value = a.dataset.pick; }));

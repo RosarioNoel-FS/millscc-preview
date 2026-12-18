@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Contact | Mills Consulting &amp; Contracting</title>
+<meta name="description" content="Tell Mills Consulting &amp; Contracting what you are launching: four quick questions and we take it from there.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a href="index.html#top" class="nav-logo" aria-label="Mills Consulting &amp; Contracting, home"><img src="assets/logo-white.png" alt=""></a>
+  <nav aria-label="Main">
+    <a href="index.html#services">Services</a>
+    <a href="index.html#work">Work</a>
+    <a href="index.html#approach">Approach</a>
+    <a href="index.html#about">About</a>
+  </nav>
+  <a href="contact.html" class="btn btn-accent btn-sm">Let's Talk <span aria-hidden="true">→</span></a>
+</header>
+
+<main id="main">
+
+<section class="contact contact-page" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h1 class="r">Let’s make your next initiative <em>impossible to miss.</em></h1>
+      <p class="lede r">Whether you’re launching something new, expanding an existing initiative or looking for an extension of your marketing team, we’d love to explore what’s possible together.</p>
+      <p class="r"><a class="mail" href="mailto:contact@millscc.com">contact@millscc.com</a></p>
+    </div>
+    <!-- shortcut: neither form is wired to a mail service yet; post to Web3Forms in the submit handler before launch -->
+    <div class="lead r">
+      <form class="form-a" data-lead>
+        <label>Full name<input name="name" required autocomplete="name"></label>
+        <label>Agency or organization<input name="org" autocomplete="organization"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <fieldset class="picks"><legend>What do you need?</legend><label><input type="radio" name="service" value="Marketing and communications"><span>Marketing &amp; communications</span></label><label><input type="radio" name="service" value="Strategic partnerships"><span>Strategic partnerships</span></label><label><input type="radio" name="service" value="Event management"><span>Event management</span></label></fieldset>
+        <fieldset class="picks"><legend>When do you need it?</legend><label><input type="radio" name="timeline" value="this month"><span>This month</span></label><label><input type="radio" name="timeline" value="this quarter"><span>This quarter</span></label><label><input type="radio" name="timeline" value="no fixed date yet"><span>Just exploring</span></label></fieldset>
+        <label>Anything else we should know?<textarea name="message" rows="3"></textarea></label>
+        <button class="btn btn-light">Send message <span aria-hidden="true">→</span></button>
+      </form>
+
+      <!-- One question at a time. Without the script every question simply shows, as one long form. -->
+      <form class="form-b quiz" data-lead novalidate>
+        <p class="quiz-n">Question <span>1</span> of 4</p>
+        <p class="quiz-bar" aria-hidden="true"><i></i></p>
+        <fieldset class="q picks"><legend>What can we help you deliver?</legend><label><input type="radio" name="service" value="Marketing and communications"><span>Marketing &amp; communications</span></label><label><input type="radio" name="service" value="Strategic partnerships"><span>Strategic partnerships</span></label><label><input type="radio" name="service" value="Event management"><span>Event management</span></label></fieldset>
+        <fieldset class="q picks"><legend>Who are you with?</legend><label><input type="radio" name="type" value="a federal agency"><span>Federal agency</span></label><label><input type="radio" name="type" value="a state government"><span>State government</span></label><label><input type="radio" name="type" value="a local government"><span>Local government</span></label><label><input type="radio" name="type" value="an education or nonprofit organization"><span>Education or nonprofit</span></label><label><input type="radio" name="type" value="another kind of organization"><span>Something else</span></label></fieldset>
+        <fieldset class="q picks"><legend>When do you need it?</legend><label><input type="radio" name="timeline" value="this month"><span>This month</span></label><label><input type="radio" name="timeline" value="this quarter"><span>This quarter</span></label><label><input type="radio" name="timeline" value="no fixed date yet"><span>Just exploring</span></label></fieldset>
+        <fieldset class="q">
+          <legend>Where can we reach you?</legend>
+          <p class="quiz-sum" aria-live="polite"></p>
+          <label>Full name<input name="name" required autocomplete="name"></label>
+          <label>Agency or organization<input name="org" autocomplete="organization"></label>
+          <label>Email<input name="email" type="email" required autocomplete="email"></label>
+          <button class="btn btn-light">Request next steps <span aria-hidden="true">→</span></button>
+        </fieldset>
+        <button type="button" class="quiz-back" hidden>← Back</button>
+      </form>
+
+      <div class="sent" hidden tabindex="-1">
+        <h3>Thank you.</h3>
+        <p>We have your details and will be in touch. <span class="ph">preview only: not connected yet</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <img src="assets/logo-white.png" alt="Mills Consulting &amp; Contracting" loading="lazy">
+    <nav aria-label="Footer">
+      <a href="index.html#services">Services</a><a href="index.html#work">Work</a><a href="index.html#approach">Approach</a><a href="index.html#about">About</a><a href="work-with-lauren.html">Work with Lauren</a><a href="contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Social">
+      <a href="https://www.linkedin.com/company/millsconsultingcontracting/">LinkedIn</a><a href="https://www.instagram.com/_millscc">Instagram</a>
+    </nav>
+    <p><span>© 2026 Mills Consulting &amp; Contracting LLC</span><a href="privacy.html">Privacy</a><a href="privacy.html#cookies">Cookies</a></p>
+  </div>
+</footer>
+
+<script>
+// Reveal on scroll, as on the home page; with reduced motion nothing is hidden.
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.r').forEach(el => io.observe(el));
+// Contact forms. Sending swaps the form for a thank-you; the one-question form uses submit (Enter) to move on until its last step.
+const quiz = document.querySelector('.quiz'), qs = [...quiz.querySelectorAll('.q')], back = quiz.querySelector('.quiz-back');
+let q = 0;
+function go(i, focus = true) {
+  q = i;
+  qs.forEach((el, j) => el.classList.toggle('on', j === i));
+  quiz.style.setProperty('--q', (i + 1) / qs.length);
+  quiz.querySelector('.quiz-n span').textContent = i + 1;
+  back.hidden = !i;
+  const v = n => quiz.elements[n].value;
+  if (i === qs.length - 1) quiz.querySelector('.quiz-sum').textContent = `${v('service')} for ${v('type')}, ${v('timeline')}.`;
+  if (focus) qs[i].querySelector('input').focus({ preventScroll: true });
+}
+quiz.classList.add('live'); go(0, false);
+back.addEventListener('click', () => go(q - 1));
+// A mouse or finger pick moves on by itself; arrow keys only choose (their clicks have detail 0), then Enter moves on.
+quiz.addEventListener('click', e => { if (e.target.type === 'radio' && e.detail) setTimeout(() => go(q + 1), 220); });
+document.querySelectorAll('[data-lead]').forEach(f => f.addEventListener('submit', e => {
+  e.preventDefault();
+  if (f === quiz && q < qs.length - 1) { if (qs[q].querySelector(':checked')) go(q + 1); return; }
+  if (!f.reportValidity()) return;
+  const sent = document.querySelector('.sent');
+  f.hidden = true; sent.hidden = false; sent.focus({ preventScroll: true });
+}));
+</script>
+</body>
+</html>
