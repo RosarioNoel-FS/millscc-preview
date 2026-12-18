@@ -747,3 +747,9 @@ legend { padding: 0; }
 .contact-page { background: var(--navy); }
 /* CRM form trial: these are the colour and spacing settings the widget reads from its host element */
 .crm-form-host { --color-bg: transparent; --color-border: transparent; --padding-card: 0; --color-text: #fff; --color-btn-bg: var(--accent); --color-btn-hover-bg: var(--band); --color-input-focus: #e79a70; --padding-input: 16px 18px; --padding-btn: 18px; }
+
+/* Title for the three projects: its own grey section, apart from the first project */
+.work-head { padding: clamp(72px, 9vw, 128px) 0; text-align: center; }
+.work-head h2 { margin-inline: auto; }
+.work-head h2::before { width: 1.6em; margin-inline: auto; transform-origin: center; }
+.work-head h2 em { font-style: italic; color: var(--band); }
