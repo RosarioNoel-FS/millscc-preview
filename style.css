@@ -753,3 +753,12 @@ legend { padding: 0; }
 .work-head h2 { margin-inline: auto; }
 .work-head h2::before { width: 1.6em; margin-inline: auto; transform-origin: center; }
 .work-head h2 em { font-style: italic; color: var(--band); }
+/* Its words fade up one after another, "itself." last. No clipping mask, so nothing can look cut off or collide mid-way. */
+.motion .work-head h2.r { opacity: 1; transform: none; }
+.motion .work-head h2 .w { overflow: visible; }
+.motion .work-head h2 .w > span { opacity: 0; transform: translateY(.45em); transition: opacity .7s calc(.15s + var(--i) * .12s), transform .9s var(--e) calc(.15s + var(--i) * .12s); }
+.motion .work-head h2.in .w > span { opacity: 1; transform: none; }
+/* Services closing row: question left, button right, on a hairline the width of the panels */
+.sec-cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--line); text-align: left; }
+.sec-cta-row p { font: 500 clamp(1.5rem, 2.6vw, 2.3rem)/1.15 var(--head); letter-spacing: -.01em; color: var(--navy); }
+section:has(.sec-cta-row) { padding-bottom: clamp(56px, 6vw, 88px); }
