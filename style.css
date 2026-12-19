@@ -645,9 +645,8 @@ legend { padding: 0; }
 .motion .about figure img { clip-path: inset(100% 0 0 0); transform: scale(1.15); filter: grayscale(1); transition: scale .6s var(--e), clip-path 1.2s var(--e), transform 1.8s var(--e), filter .45s ease 1.5s; }
 .motion .about figure.in img { clip-path: inset(0); transform: none; filter: none; }
 .motion .about .tags.r { opacity: 1; transform: none; }
-/* About text arrives in reading order: heading first, then each paragraph, then the button. (The heading used to rise word by word and ran into the paragraph under it.) */
+/* About text arrives in reading order: heading first, then each paragraph. (The heading used to rise word by word and ran into the paragraph under it.) */
 .motion .about p.r { transition-delay: calc(.15s + var(--n, 1) * .12s); }
-.motion .about .team-pill.r { transition-delay: .7s, .7s, 0s, 0s; } /* only its arrival waits; hover stays instant */
 .tags li:nth-child(5) { --n: 4; } .tags li:nth-child(6) { --n: 5; }
 .motion .about .tags li { opacity: 0; transform: translateY(-14px); transition: opacity .5s calc(.2s + var(--n) * .09s), transform .6s var(--e) calc(.2s + var(--n) * .09s); }
 .motion .about .tags.in li { opacity: 1; transform: none; }
